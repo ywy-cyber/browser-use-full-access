@@ -1,11 +1,11 @@
+---
+name: browser-use
+description: Drive the user's everyday Chrome (all login state preserved) through a local standalone bridge. Read pages, click, type, press keys, switch tabs, run JS. Use it whenever a task needs a real page with login state, clicking, form filling, or multiple tabs; never substitute web_fetch / web_search for login-state pages and interactions.
+---
+
 **English** | [中文](SKILL.zh.md)
 
----
-name: browser-bridge
-description: Drive the user's everyday Chrome (all login state preserved) through a local standalone bridge: read pages, click, type, press keys, switch tabs, run JS. Use it whenever a task needs a real page with login state, clicking, form filling, or multiple tabs; never substitute web_fetch / web_search for login-state pages and interactions.
----
-
-# browser-bridge
+# browser-use
 
 Work inside the user's own Chrome (login state intact). A local bridge process listens on
 `127.0.0.1:43189`, and the **BellBridge** extension in Chrome connects to it. This skill
@@ -103,7 +103,15 @@ Prerequisite: Chrome has the **BellBridge** extension loaded (`extension/`;
 to the bridge automatically after loading — no settings.
 
 The skill source directory is this tool directory (`browser-use/`, containing `SKILL.md`
-and `scripts/`). Link/copy it as `browser-bridge/` under each client's skills folder:
+and `scripts/`). Link it as `browser-use/` under each client's skills folder:
+
+```bash
+# macOS / Linux: symlink, no copy (adjust the target root per client)
+SKILL_SRC="$HOME/Documents/skills/skills/browser-use"
+ln -sfn "$SKILL_SRC" "$HOME/.agents/skills/browser-use"   # DeepSeek Harness
+ln -sfn "$SKILL_SRC" "$HOME/.codex/skills/browser-use"    # Codex
+ln -sfn "$SKILL_SRC" "$HOME/.claude/skills/browser-use"   # Claude Code
+```
 
 ```powershell
 # Windows: directory junction (no admin required)

@@ -1,11 +1,11 @@
-[English](SKILL.md) | **中文**
-
 ---
-name: browser-bridge
+name: browser-use
 description: 通过本地独立桥驱动用户日常 Chrome（保留全部登录态）：读取页面、点击、输入、按键、切换标签、执行 JS。需要在真实网页上操作（登录态、点击、填表、多标签）时使用；不要用 web_fetch / web_search 替代登录态页面与交互。
 ---
 
-# browser-bridge（浏览器桥）
+[English](SKILL.md) | **中文**
+
+# browser-use（浏览器桥）
 
 用用户自己正在使用的 Chrome（带登录态）干活。桥是一个本地常驻进程，Chrome 里装有「BellBridge」扩展；本 skill 通过 `scripts/browserctl.py` 这个唯一入口调用它。
 
@@ -88,7 +88,15 @@ python scripts/browserctl.py click   --tab <tabId> --index 7
 `chrome://extensions` → 开发者模式 → 加载已解压的扩展程序 → 选该目录）。它加载后自动连桥，无需设置。
 
 本 skill 的源目录就是本工具目录（`browser-use/`，含 `SKILL.md` + `scripts/`）。
-把它链接/复制成各客户端 skills 目录下的 `browser-bridge/` 即可：
+把它链接成各客户端 skills 目录下的 `browser-use/` 即可：
+
+```bash
+# macOS / Linux：符号链接，不复制
+SKILL_SRC="$HOME/Documents/skills/skills/browser-use"
+ln -sfn "$SKILL_SRC" "$HOME/.agents/skills/browser-use"   # DeepSeek Harness
+ln -sfn "$SKILL_SRC" "$HOME/.codex/skills/browser-use"    # Codex
+ln -sfn "$SKILL_SRC" "$HOME/.claude/skills/browser-use"   # Claude Code
+```
 
 ```powershell
 # Windows：目录联接（不需要管理员）

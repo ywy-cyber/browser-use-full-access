@@ -182,3 +182,30 @@ frame 1: https://…
 ## 版本记录
 
 见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 本机适配（分支 `local-macos`）
+
+上游 `fc6de49` 原样可用，本机只做了三处必要改动，用于在 DeepSeek Harness 里被正常识别：
+
+1. **YAML frontmatter 移到文件首行**：上游在 `---` 之前先写了一行语言链接，严格解析器不认，
+   skill 会静默不出现。
+2. **`name` 统一为 `browser-use`**：与安装目录名一致（原值为 `browser-bridge`）。
+3. **`description` 里去掉 `: `**：未加引号的 YAML 标量中出现「冒号+空格」属非法，整条 skill 加载失败
+   （症状：会话 skill 列表里没有它，调用报 `unknown or no longer available`）。
+
+安装（只放符号链接，不留副本）：
+
+```bash
+ln -sfn "$HOME/Documents/skills/skills/browser-use" "$HOME/.agents/skills/browser-use"
+```
+
+本机现状（2026-11-11）：Python 3.13.5、Chrome 141、桥 `127.0.0.1:43189`；
+DSH 原生浏览器插件 `include:bridge-browser`（`@yuxianglin/dsh-bridge-browser`，桥 19387）已停用，
+浏览器操作统一走本 skill 的 `scripts/browserctl.py`。
+
+更新上游（直连 github.com 会超时，需借系统代理）：
+
+```bash
+cd "$HOME/Documents/skills/skills/browser-use"
+https_proxy=http://127.0.0.1:7890 git fetch origin && git log --oneline origin/main -3
+```

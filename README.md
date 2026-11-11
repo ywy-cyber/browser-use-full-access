@@ -196,3 +196,31 @@ two extensions each connect to their own bridge and can coexist.
 ## Version history
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## Local adaptations (branch `local-macos`)
+
+Upstream `fc6de49` works as-is; three changes were required so DeepSeek Harness picks the skill up:
+
+1. **YAML frontmatter moved to the first line** — upstream puts a language link before the `---`
+   block, which strict parsers reject, so the skill silently never appears.
+2. **`name` unified to `browser-use`** to match the install directory (upstream: `browser-bridge`).
+3. **`: ` removed from `description`** — an unquoted YAML scalar cannot contain colon-space; the
+   whole skill fails to load (symptom: missing from the skill catalog, `unknown or no longer
+   available` on call).
+
+Install as a symlink (no copy):
+
+```bash
+ln -sfn "$HOME/Documents/skills/skills/browser-use" "$HOME/.agents/skills/browser-use"
+```
+
+Local state (2026-11-11): Python 3.13.5, Chrome 141, bridge on `127.0.0.1:43189`; the DSH native
+browser plugin `include:bridge-browser` (`@yuxianglin/dsh-bridge-browser`, bridge 19387) is
+disabled, so all browser work goes through `scripts/browserctl.py`.
+
+Updating (direct github.com times out here; use the system proxy):
+
+```bash
+cd "$HOME/Documents/skills/skills/browser-use"
+https_proxy=http://127.0.0.1:7890 git fetch origin && git log --oneline origin/main -3
+```
