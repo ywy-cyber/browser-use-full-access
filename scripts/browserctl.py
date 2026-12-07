@@ -280,7 +280,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     add("tab-list", "list open tabs as JSON")
 
-    p = add("tab-open", "open a new tab")
+    p = add("tab-open", "reuse a tab with the exact URL, or open it if absent")
     p.add_argument("--url", required=True)
     p.add_argument("--active", action="store_true")
 

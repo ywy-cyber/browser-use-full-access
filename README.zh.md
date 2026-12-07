@@ -81,7 +81,7 @@ python scripts/browserctl.py click --tab <id> --index 7
 | `start` / `stop` | — | 手动启停桥 |
 | `tools` | — | 列出 16 个工具及描述 |
 | `tab-list` | — | 返回 JSON 数组（tabId / title / url / active） |
-| `tab-open` | `--url <u>` `[--active]` | 打开标签 |
+| `tab-open` | `--url <u>` `[--active]` | 先复用完整 URL 相同的已有标签；没有才新开（`--active` 会激活目标标签） |
 | `tab-activate` | `--tab <id>` | 切到前台 |
 | `tab-close` | `--tab <id>` | 关闭标签 |
 | `snapshot` | `--tab <id>` `[--delta]` `[--region <sel>]` `[--frame <n>]` | 页面转结构化文本（带元素索引） |

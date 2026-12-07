@@ -50,7 +50,7 @@ python scripts/browserctl.py click   --tab <tabId> --index 7
 | `start` / `stop` | — | Manual start/stop (rarely needed) |
 | `tools` | — | List the 16 tools and descriptions |
 | `tab-list` | — | JSON array (tabId / title / url / active) |
-| `tab-open` | `--url <u>` `[--active]` | Open a background tab |
+| `tab-open` | `--url <u>` `[--active]` | Reuse an exact-URL tab if present; otherwise open a new tab (activate it with `--active`) |
 | `tab-activate` | `--tab <id>` | Bring a tab to the foreground |
 | `tab-close` | `--tab <id>` | Close a tab |
 | `snapshot` | `--tab <id>` `[--delta]` `[--region <sel>]` `[--frame <n>]` | Page as structured text with element indices |

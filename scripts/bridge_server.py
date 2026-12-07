@@ -180,7 +180,7 @@ TOOLS: list[dict] = [
     },
     {
         "name": "browser_tab_open",
-        "description": "Open a new tab without disturbing the foreground tab. Returns the new tab id, title, and url. Pass active=true to focus the new tab.",
+        "description": "Open a URL in a new tab, or reuse an existing tab with the exact URL. Returns the tab id, title, url, and whether it was reused. Pass active=true to focus it.",
         "parameters": _schema({
             "url": {"type": "string", "description": "Complete http or https URL."},
             "active": {"type": "boolean", "description": "Bring the new tab to the foreground. Defaults to false (background)."},

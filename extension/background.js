@@ -246,8 +246,16 @@ async function executeTool(name, args, signal) {
             if (typeof args.url !== 'string' || !/^https?:\/\//i.test(args.url)) {
                 throw toolError('bad-args', 'url must be a full http(s) URL')
             }
+            const existing = (await chrome.tabs.query({})).find((tab) => tab.url === args.url)
+            if (existing) {
+                if (args.active === true) {
+                    await chrome.tabs.update(existing.id, { active: true })
+                    try { await chrome.windows.update(existing.windowId, { focused: true }) } catch { /* 窗口已关闭 */ }
+                }
+                return { text: JSON.stringify({ tabId: existing.id, title: existing.title ?? '', url: existing.url ?? args.url, reused: true }, null, 2) }
+            }
             const created = await chrome.tabs.create({ url: args.url, active: args.active === true })
-            return { text: JSON.stringify({ tabId: created.id, title: created.title ?? '', url: created.url ?? args.url }, null, 2) }
+            return { text: JSON.stringify({ tabId: created.id, title: created.title ?? '', url: created.url ?? args.url, reused: false }, null, 2) }
         }
         case 'browser_tab_activate': {
             const tab = await requireTab(args.tabId)
